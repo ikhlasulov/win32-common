@@ -5,6 +5,7 @@
 std::string buildSearchSnippet(std::string_view segment, size_t matchStart,
                                size_t matchEnd) {
     if (matchStart > matchEnd) std::swap(matchStart, matchEnd);
+    if (matchStart > segment.size()) matchStart = segment.size();
     if (matchEnd > segment.size()) matchEnd = segment.size();
 
     // Walk back at most 40 characters (UTF-8 code points), landing on a

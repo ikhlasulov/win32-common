@@ -505,7 +505,8 @@ void Json::dumpTo(std::string &out, int indent, int depth) const {
             break;
         }
         double rounded = std::round(m_number);
-        if (std::fabs(m_number - rounded) < 1e-9
+        if (std::fabs(m_number - rounded)
+                <= std::fabs(m_number) * 1e-12
             && std::fabs(m_number) < 9.0e15) {
             char buffer[64];
             std::snprintf(buffer, sizeof(buffer), "%.0f", rounded == 0.0 ? 0.0 : rounded);

@@ -97,7 +97,8 @@ bool readFileUtf8(const std::wstring &path, std::string &out,
         DWORD read = 0;
         if (!ReadFile(file, out.data() + offset, request, &read, nullptr)
             || read == 0) {
-            if (error) *error = systemErrorText(GetLastError());
+            const DWORD code = GetLastError();
+            if (error) *error = systemErrorText(code ? code : ERROR_READ_FAULT);
             ok = false;
             break;
         }

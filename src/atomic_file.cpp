@@ -155,9 +155,13 @@ bool writeFileAtomicUtf8(const std::wstring &path, const std::string &data,
         const DWORD chunk = static_cast<DWORD>(
             std::min<size_t>(data.size() - offset, 4u * 1024u * 1024u));
         DWORD written = 0;
-        if (!WriteFile(file, data.data() + offset, chunk, &written, nullptr)
-            || written != chunk) {
-            if (error) *error = systemErrorText(GetLastError());
+        const BOOL wrote = WriteFile(file, data.data() + offset, chunk,
+                                     &written, nullptr);
+        if (!wrote || written != chunk) {
+            const DWORD code = wrote ? ERROR_WRITE_FAULT : GetLastError();
+            if (error) {
+                *error = systemErrorText(code ? code : ERROR_WRITE_FAULT);
+            }
             ok = false;
             break;
         }
